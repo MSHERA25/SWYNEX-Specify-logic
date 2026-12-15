@@ -1,0 +1,19 @@
+case_id,reset,enable,input_a,input_b,expected_output,observed_output,rule_applied,record_type,notes
+T01,0,0,0,0,0,0,Disabled (reset=0 and enable=0),Original (practice-data.csv),Valid 1-bit binary
+T02,0,0,0,1,0,0,Disabled (reset=0 and enable=0),Original (practice-data.csv),Valid 1-bit binary
+T03,0,0,1,0,0,0,Disabled (reset=0 and enable=0),Original (practice-data.csv),Valid 1-bit binary
+T04,0,0,1,1,0,0,Disabled (reset=0 and enable=0),Original (practice-data.csv),Valid 1-bit binary
+T05,0,1,0,0,0,0,Active AND: 0 AND 0 = 0,Original (practice-data.csv),Valid 1-bit binary
+T06,0,1,0,1,0,0,Active AND: 0 AND 1 = 0,Original (practice-data.csv),Valid 1-bit binary
+T07,0,1,1,0,0,0,Active AND: 1 AND 0 = 0,Original (practice-data.csv),Valid 1-bit binary
+T08,0,1,1,1,1,1,Active AND: 1 AND 1 = 1,Original (practice-data.csv),Valid 1-bit binary (Validation T01)
+T09,1,0,0,0,0,0,Reset Override (reset=1),Original (practice-data.csv),Valid 1-bit binary
+T10,1,0,0,1,0,0,Reset Override (reset=1),Original (practice-data.csv),Valid 1-bit binary
+T11,1,0,1,0,0,0,Reset Override (reset=1),Original (practice-data.csv),Valid 1-bit binary
+T12,1,0,1,1,0,0,Reset Override (reset=1),Original (practice-data.csv),Valid 1-bit binary
+T13,1,1,0,0,0,0,Reset Override (reset=1),Original (practice-data.csv),Valid 1-bit binary
+T14,1,1,0,1,0,0,Reset Override (reset=1),Original (practice-data.csv),Valid 1-bit binary
+T15,1,1,1,0,0,0,Reset Override (reset=1),Original (practice-data.csv),Valid 1-bit binary
+T16,1,1,1,1,0,0,Reset Override (reset=1),Original (practice-data.csv),Valid 1-bit binary
+S01,0,1,1,,ERROR: Missing input_b,ERROR: Missing input_b,Missing Input Check,Synthetic,Synthetic missing-input case (Validation T02); blank input_b preserved and not defaulted to 0
+S02,0,1,2,1,ERROR: Non-binary value (input_a=2),ERROR: Non-binary value (input_a=2),"Binary Domain Check {0,1}",Synthetic,"Synthetic constraint-violation case (Validation T03); violates 1-bit {0,1} binary domain"
