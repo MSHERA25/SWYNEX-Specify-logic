@@ -53,7 +53,3 @@ Full results are recorded in `validation-template.csv`:
 * **T02 (Missing/empty input — Synthetic `S01`):** `reset=0, enable=1, input_a=1, input_b=[blank]` -> Expected missing-input error flag (no silent default to `0`), Observed `ERROR: Missing input_b` (**PASS**).
 * **T03 (Constraint violation — Synthetic `S02`):** `reset=0, enable=1, input_a=2, input_b=1` -> Expected rejection for violating `{0, 1}` constraint, Observed `ERROR: Non-binary value (input_a=2)` (**PASS**).
 
-## 7. Limitations
-* **Combinational Snapshot Only:** `practice-data.csv` does not include explicit clock timestamps or multi-cycle state transitions, so synchronous rising-edge timing is documented as an assumption rather than measured from waveforms.
-* **No Physical Timing Data:** Propagation delays, setup/hold times, and metastability are outside the scope of this CSV dataset.
-* **Edge Cases Are Synthetic:** Because `practice-data.csv` contains only clean binary inputs, missing-value and out-of-range tests rely on synthetic test vectors (`S01`, `S02`).
